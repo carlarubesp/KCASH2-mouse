@@ -14,6 +14,9 @@ metadata_raw <- read_excel("data/metadata_mouse.xlsx")
 counts <- as.data.frame(counts_raw)
 metadata <- as.data.frame(metadata_raw)
 
+# Output folders are not tracked in git, so create them on a fresh clone
+dir.create("results/plots", recursive = TRUE, showWarnings = FALSE)
+
 rownames(counts) <- counts[, 1]
 counts <- counts[, -1]
 
